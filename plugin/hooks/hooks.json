@@ -1,0 +1,56 @@
+{
+  "description": "VG memory system hooks for Vanguard",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${VANGUARD_PLUGIN_ROOT}/scripts/worker-service.js\" start",
+            "timeout": 60000
+          },
+          {
+            "type": "command",
+            "command": "node \"${VANGUARD_PLUGIN_ROOT}/scripts/hooks/context-hook.js\"",
+            "timeout": 60000
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${VANGUARD_PLUGIN_ROOT}/scripts/hooks/session-init-hook.js\"",
+            "timeout": 60000
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${VANGUARD_PLUGIN_ROOT}/scripts/hooks/observation-hook.js\"",
+            "timeout": 120000
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${VANGUARD_PLUGIN_ROOT}/scripts/hooks/summarize-hook.js\"",
+            "timeout": 120000
+          }
+        ]
+      }
+    ]
+  }
+}
